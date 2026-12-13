@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时只有 k=j=0，空路径贡献 1，故 G₀ 恒等于 1。k>n 时 delannoyEntry 为零而 Finset.Icc k n 为空。k=n 时矩阵平方仅有 j=n 一项，D(n,n) 由唯一的竖直路径给出 1。",
+      "clause": "delannoy-square-row-roots",
+      "conclusion": "复根满足 `Complex.im z = 0` 即位于实轴。所有 G(n,0) 的求和项非负，j=0 项为 D(n,0)D(0,0)=1，故 Gₙ(0)>0。原文的实根且非正遂等价于复根虚部为零且实部严格为负。中英两行的等号和严格小于号经指定 KaTeX 渲染核对一致。",
+      "definitions": "到 (a,b) 的路径若用 d 个对角步，就还有 a−d 个横步和 b−d 个竖步。先在 a+b−d 个位置中选出 d 个对角步，再从 a+b−2d 个位置选 a−d 个横步，恰为 Target.lean 第 3–5 行的二项式乘积。d 从 0 到 min(a,b)。第 7–14 行取 a=n−k、b=k，按 j=k,…,n 求 D(n,j)D(j,k)，再按 k=0,…,n 求行生成式。",
+      "dependencies": "矩阵乘积的中间索引必须同时满足 k≤j 与 j≤n，故 Finset.Icc k n 保留了第 10–11 页下三角阵乘法的全部贡献。固定 Lean 源只导入 Mathlib 并使用自然数二项式系数、有限和与复数运算，无需原文递推关系作为假设。",
+      "hypotheses": "目标对任意 n 和 z 只要求 Gₙ(z)=0。`k ≤ n` 是 delannoyEntry 内部处理下三角索引的分支。它确保计算端点时 n−k 有意义，且未给根断言增加任何前提。",
+      "nonvacuity": "从第 10 页 D 的第零行 (1) 和第一行 (1,1) 做矩阵乘法，得到平方阵的第一行 (2,1)，正是第 11 页 G₁(z)=z+2。复数 z=−2 使前提成立，命题并非对所有行都因没有根而成立。",
+      "quantifiers": "第 10 页的 D 用 n,k≥0 编号，第 11 页的生成函数从 n=0 起累加。`∀ n : ℕ, ∀ z : ℂ` 对每一行的任意复数求值，覆盖全部复根，包括行号零。",
+      "scope_and_credit": "第 4 节第 11 页把 A²、D² 分列在同一猜想内，题面与 Lean 对应 D² 的独立断言。第 1 页和冻结管理详情的原始猜想引用均列 Jianxi Mao 与 Lijie Wang。第 10 页的格路定义同时锁定这里采用的 Delannoy 三角阵索引。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84d3d9a62f682f173f4e2c6240335d844788003d490c674ac39bd36240c2eca5",
+  "repository": "lean4human/L4H-20261210-071518-5511-DelannoyMatrixSquareNegativeRoots",
+  "reviewer_operation": "site-review-_teb-t1-p4GQuqKkU1INt3dUmzZVgtae2cIKIMcfUWU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 第 10 页分别定义欧拉阵 A 和 Delannoy 阵 D，第 11 页先定义 G=D² 及其每个行生成多项式，再在猜想 4.1 中并列提出 A² 与 D² 的根结论。D² 的定义与断言都无需 A²，因此一个条款完整覆盖 5511。它包括所有 n≥0 行和各行的全部复根。每行常数项至少含 D(n,0)D(0,0)=1，排除零根，所以严格负号保留了原文数学含义。固定中英文均保留这组定义、量词、前提和结论。",
+  "source_digest": "d507a3fbdc8397e5945a64ad123df39feded69184bb112ce99b8cec8855b62ac",
+  "target_id": "proposition"
+}

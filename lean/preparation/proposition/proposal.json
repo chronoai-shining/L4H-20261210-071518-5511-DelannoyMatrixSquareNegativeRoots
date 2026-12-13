@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D(n,k)$ be the number of lattice paths from $(0,0)$ to $(n-k,k)$ using steps $(1,0)$, $(0,1)$, and $(1,1)$, with $D(n,k)=0$ for $k>n$. Define $G(n,k)=\\sum_{j=k}^n D(n,j)D(j,k)$ and $G_n(z)=\\sum_{k=0}^n G(n,k)z^k$. Prove that for every $n\\in\\mathbb{N}$ and $z\\in\\mathbb{C}$, $G_n(z)=0$ implies $\\operatorname{Im}z=0$ and $\\operatorname{Re}z<0$.",
+      "id": "delannoy-square-row-roots",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ z : ℂ,\n    squaredRow n z = 0 →\n      Complex.im z = 0 ∧ Complex.re z < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97ec0f56f0d820619f196977a0ab309bb23393f2",
+  "reading": {
+    "en": {
+      "contribution": "Prove that for every row index n, each complex zero of the row generating polynomial of the Delannoy square is a strictly negative real number. The positive constant term excludes zero.",
+      "credit": "Jianxi Mao and Lijie Wang proposed the Delannoy-square assertion in The Narayana transformation, arXiv:2607.01572v1, Section 4, Conjecture 4.1, p. 11. The path-count definition is on p. 10.",
+      "motivation": "Mao and Wang study how matrix multiplication affects the roots of row generating polynomials of triangular arrays. Their conjecture asks whether the ordinary square of the Delannoy triangle has real-rooted row polynomials.",
+      "statement": "Let $D(n,k)$ be the number of lattice paths from $(0,0)$ to $(n-k,k)$ using steps $(1,0)$, $(0,1)$, and $(1,1)$, with $D(n,k)=0$ for $k>n$. Define $G(n,k)=\\sum_{j=k}^n D(n,j)D(j,k)$ and $G_n(z)=\\sum_{k=0}^n G(n,k)z^k$. Prove that for every $n\\in\\mathbb{N}$ and $z\\in\\mathbb{C}$, $G_n(z)=0$ implies $\\operatorname{Im}z=0$ and $\\operatorname{Re}z<0$.",
+      "title": "Negative roots of the original Delannoy matrix square"
+    },
+    "zh": {
+      "contribution": "证明对每个自然数行号，Delannoy 阵平方的行生成多项式的每个复根都是严格负实数。其常数项为正，因此零不是根。",
+      "credit": "该猜想由 Jianxi Mao 与 Lijie Wang 在《The Narayana transformation》提出，见 arXiv:2607.01572v1 第 4 节第 11 页猜想 4.1 的 Delannoy 平方子句。格路计数定义见第 10 页。",
+      "motivation": "Mao 与 Wang 研究三角阵做矩阵乘法后，其行生成多项式的根如何变化。他们提出了 Delannoy 三角阵平方的行生成多项式是否全为实根的问题。",
+      "statement": "设 $D(n,k)$ 表示使用步长 $(1,0)$、$(0,1)$ 和 $(1,1)$ 从 $(0,0)$ 到 $(n-k,k)$ 的格路数，并约定 $k>n$ 时 $D(n,k)=0$。定义 $G(n,k)=\\sum_{j=k}^n D(n,j)D(j,k)$ 以及 $G_n(z)=\\sum_{k=0}^n G(n,k)z^k$。证明对每个 $n\\in\\mathbb{N}$ 和 $z\\in\\mathbb{C}$，若 $G_n(z)=0$，则 $\\operatorname{Im}z=0$ 且 $\\operatorname{Re}z<0$。",
+      "title": "原始 Delannoy 矩阵平方的负根猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071518-5511-DelannoyMatrixSquareNegativeRoots",
+  "review_scope": {
+    "boundary_cases": "n=0 的行生成多项式为 1。k>n 时 D(n,k) 为零且 [k,n] 无元素。D(n,0)=D(n,n)=1，因此平方阵常数项为正且最高次项系数为 1。",
+    "correspondence": {
+      "conclusion": "Complex.im z = 0 保留实根结论。因为 Gₙ(0)=G(n,0)≥1，原文的非正实根对这族多项式等价于 Complex.re z < 0。",
+      "correspondence": "固定 README 第 5、27 行与管理详情 content.translations.en.statement 和 content.translations.zh.statement 逐字相符。指定的 KaTeX 0.19.1 渲染核对了矩阵乘积、行生成式、量词取值集合及根的两个条件。",
+      "definitions": "第 10 页的 D(n,k) 对应 delannoyEntry n k，端点为 (n−k,k)。squaredEntry 取 j=k,…,n 的普通矩阵乘积求和。squaredRow 取第 11 页 G=D² 的第 n 行，按 k=0,…,n 生成多项式。",
+      "hypotheses": "行号 n 遍历自然数，变量 z 遍历复数。在这些量词下，蕴含式的前提只有 squaredRow n z = 0。",
+      "reviewer": "site-review-_teb-t1-p4GQuqKkU1INt3dUmzZVgtae2cIKIMcfUWU",
+      "scope": "审查固定版本的 D² 子句及其定义。PDF 第 10 页的 A 与 D 分别定义，第 11 页的 D² 行生成式可以独立陈述。",
+      "source_statement": "固定 PDF 第 4 节第 11 页猜想 4.1 断言 A² 和 D² 的行生成多项式均只有非正实根。题号 5511 取其中独立的 D² 断言。"
+    },
+    "dependencies": "纸面对应依赖固定 PDF 第 10–11 页的定义及矩阵乘法。固定 Target.lean 只导入 Mathlib，站点管理详情 content.leanStatement 与本地原件字节相同。Lean 编译由题仓正式 CI 承担。",
+    "domains": "n、k 与矩阵乘积的 j 均取非负整数，路径计数和矩阵元素也为自然数。行生成式把自然数系数嵌入复数后在任意复数 z 处求值。",
+    "nonvacuity": "第 11 页的 G₁(z)=z+2 可由第 10 页前两行直接相乘得到。z=−2 给出一个确实满足前提的复根。",
+    "preparer": "site-publication-97ec0f56f0d820619f196977a0ab309bb23393f2",
+    "reviewer": "site-review-_teb-t1-p4GQuqKkU1INt3dUmzZVgtae2cIKIMcfUWU",
+    "source_sha256": "d507a3fbdc8397e5945a64ad123df39feded69184bb112ce99b8cec8855b62ac",
+    "target_digest": "1507b7b64ffeb61de5195d606c06bcff1d852acf2ee2a951ac9170673badd399"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jianxi Mao",
+      "Lijie Wang"
+    ],
+    "locator": "Section 4, Conjecture 4.1, p. 11, D² clause.",
+    "path": "README.md",
+    "prior_credit": "The fixed TrureTuring declarations source_correspondence and upper_circle_roots establish prerequisites and a partial root count only. No complete formal proof or disproof of this target is registered.",
+    "revision": "97ec0f56f0d820619f196977a0ab309bb23393f2",
+    "sha256": "d507a3fbdc8397e5945a64ad123df39feded69184bb112ce99b8cec8855b62ac"
+  },
+  "source_digest": "d507a3fbdc8397e5945a64ad123df39feded69184bb112ce99b8cec8855b62ac",
+  "sources": {
+    "README.md": {
+      "sha256": "d507a3fbdc8397e5945a64ad123df39feded69184bb112ce99b8cec8855b62ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef delannoyPathCount (a b : ℕ) : ℕ :=\n  Finset.sum (Finset.range (Nat.min a b + 1)) fun d =>\n    Nat.choose (a + b - d) d * Nat.choose (a + b - 2 * d) (a - d)\n\ndef delannoyEntry (n k : ℕ) : ℕ :=\n  if k ≤ n then delannoyPathCount (n - k) k else 0\n\ndef squaredEntry (n k : ℕ) : ℕ :=\n  Finset.sum (Finset.Icc k n) fun j => delannoyEntry n j * delannoyEntry j k\n\ndef squaredRow (n : ℕ) (z : ℂ) : ℂ :=\n  Finset.sum (Finset.range (n + 1)) fun k => (squaredEntry n k : ℂ) * z ^ k\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ z : ℂ,\n    squaredRow n z = 0 →\n      Complex.im z = 0 ∧ Complex.re z < 0\n",
+    "state": "preparing",
+    "target_digest": "1507b7b64ffeb61de5195d606c06bcff1d852acf2ee2a951ac9170673badd399"
+  },
+  "target_id": "proposition"
+}
